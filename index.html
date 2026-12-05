@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>F1 Telemetry Compare</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="css/style.css">
   <!-- Chart.js draws all the line charts. Loaded from a CDN so the site needs no build step. -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -15,12 +16,15 @@
   </header>
 
   <section class="controls">
-    <label>Season
-      <select id="year-select"></select>
-    </label>
-    <label class="wide">Session
-      <select id="session-select" disabled></select>
-    </label>
+    <div class="session-row">
+      <label>Season
+        <select id="year-select"></select>
+      </label>
+      <label class="wide">Session
+        <select id="session-select" disabled></select>
+      </label>
+    </div>
+    <div class="driver-row">
     <div class="driver-pick" id="pick-a">
       <label>Driver A
         <select id="driver-a" disabled></select>
@@ -36,6 +40,7 @@
       <label>Lap
         <select id="lap-b" disabled></select>
       </label>
+    </div>
     </div>
   </section>
 

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Original icon: a telemetry speed trace on a dark rounded square. -->
+  <rect width="64" height="64" rx="14" fill="#15181f"/>
+  <path d="M8 44 L18 44 L24 20 L32 20 L38 48 L44 32 L56 32" fill="none" stroke="#e10600" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

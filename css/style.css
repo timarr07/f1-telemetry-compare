@@ -29,11 +29,22 @@ h1 { margin: 0; font-size: 1.9rem; letter-spacing: -0.02em; }
 .subtitle { color: var(--muted); margin: 6px 0 20px; }
 
 /* ---------- Controls ---------- */
+/* Row 1: season + session, centred. Row 2: driver A left, driver B right. */
 .controls {
   display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.session-row {
+  display: flex;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 14px;
-  align-items: flex-end;
+}
+.driver-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
 }
 .controls label {
   display: flex;
@@ -44,7 +55,8 @@ h1 { margin: 0; font-size: 1.9rem; letter-spacing: -0.02em; }
 }
 .controls .wide select { min-width: 260px; }
 .driver-pick {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto; /* driver box stretches, lap box fits its text */
   gap: 8px;
   padding: 8px 10px;
   border-radius: 8px;
@@ -60,6 +72,7 @@ select {
   font-size: 0.92rem;
 }
 select:disabled { opacity: 0.5; }
+.driver-pick select { width: 100%; }
 
 .status {
   margin-top: 18px;
@@ -121,5 +134,8 @@ footer a { color: var(--text); }
 
 @media (max-width: 860px) {
   main { grid-template-columns: 1fr; }
+  .driver-row { grid-template-columns: 1fr; }
+  .driver-pick { grid-template-columns: 1fr; }
+  .controls .wide select { min-width: 0; max-width: 100%; }
   .track-panel { position: static; }
 }

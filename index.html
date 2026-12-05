@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>F1 Telemetry Compare</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Chart.js draws all the line charts. Loaded from a CDN so the site needs no build step. -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1><span class="accent">F1</span> Telemetry Compare</h1>
+    <p class="subtitle">Compare two drivers' laps side by side: speed, throttle, brake, gear and RPM, using real car data from the OpenF1 API.</p>
+  </header>
+
+  <section class="controls">
+    <label>Season
+      <select id="year-select"></select>
+    </label>
+    <label class="wide">Session
+      <select id="session-select" disabled></select>
+    </label>
+    <div class="driver-pick" id="pick-a">
+      <label>Driver A
+        <select id="driver-a" disabled></select>
+      </label>
+      <label>Lap
+        <select id="lap-a" disabled></select>
+      </label>
+    </div>
+    <div class="driver-pick" id="pick-b">
+      <label>Driver B
+        <select id="driver-b" disabled></select>
+      </label>
+      <label>Lap
+        <select id="lap-b" disabled></select>
+      </label>
+    </div>
+  </section>
+
+  <div id="status" class="status">Loading seasons…</div>
+
+  <main id="results" hidden>
+    <section class="summary" id="summary"></section>
+
+    <section class="track-panel">
+      <div class="panel-title">Track map: who was faster in each mini-sector</div>
+      <canvas id="track-map" width="520" height="520"></canvas>
+      <div class="legend" id="track-legend"></div>
+    </section>
+
+    <section class="charts">
+      <div class="chart-box"><div class="panel-title">Gap in seconds, approximate (above zero = driver B behind)</div><canvas id="chart-delta"></canvas></div>
+      <div class="chart-box"><div class="panel-title">Speed (km/h)</div><canvas id="chart-speed"></canvas></div>
+      <div class="chart-box"><div class="panel-title">Throttle (%)</div><canvas id="chart-throttle"></canvas></div>
+      <div class="chart-box short"><div class="panel-title">Brake</div><canvas id="chart-brake"></canvas></div>
+      <div class="chart-box short"><div class="panel-title">Gear</div><canvas id="chart-gear"></canvas></div>
+      <div class="chart-box short"><div class="panel-title">RPM</div><canvas id="chart-rpm"></canvas></div>
+    </section>
+  </main>
+
+  <footer>
+    Data: <a href="https://openf1.org" target="_blank" rel="noopener">OpenF1 API</a> (car data is sampled at about 4 Hz, so the charts are approximate).
+    Unofficial fan project, not associated with Formula 1.
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
